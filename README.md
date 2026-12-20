@@ -5,8 +5,8 @@ salida estática, sin framework de UI, CSS propio. Pensada para alojarse gratis 
 [Vercel](https://vercel.com) desde un repositorio de GitHub, con botón de compra
 que enlaza a Amazon.
 
-> ⚠️ **Todo el contenido actual es ficticio**: el libro «La casa de las mareas»,
-> la autora Elena Vidal, la sinopsis, el extracto, las reseñas, la nota de
+> Contenido real: «Teoría de la Variante Fisiológica» del Dr. Fernando
+> José Bianco Colmenares (V Edición, Caracas, agosto de 2025).
 > Amazon y las entradas del blog son inventados para que la página se vea
 > terminada y vendible tal cual. Todo se sustituye desde un único archivo,
 > `src/config.ts` (ver la lista de sustitución más abajo).
