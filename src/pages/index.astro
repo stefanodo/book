@@ -132,10 +132,27 @@ const schema = {
 
   <!-- Autora -->
   <section class="section section-alt" id="autor">
-    <div class="wrap prose">
-      <p class="eyebrow">{authorBio.heading}</p>
-      <h2>{site.author}</h2>
-      {authorBio.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <div class="wrap author-grid">
+      <figure class="author-photo">
+        {
+          authorBio.photo ? (
+            <img src={authorBio.photo} alt={authorBio.photoAlt} loading="lazy" />
+          ) : (
+            <div class="author-monogram" role="img" aria-label={authorBio.photoAlt}>
+              <span>FB</span>
+            </div>
+          )
+        }
+        <figcaption>
+          Dr. Fernando José Bianco Colmenares
+          <small>Fundador del CIPPSV · Escuela Bianco</small>
+        </figcaption>
+      </figure>
+      <div class="prose">
+        <p class="eyebrow">{authorBio.heading}</p>
+        <h2>{site.author}</h2>
+        {authorBio.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
     </div>
   </section>
 

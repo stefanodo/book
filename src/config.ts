@@ -19,9 +19,8 @@ export const site = {
 };
 
 export const book = {
-  /** TODO: sustituir por la URL exacta de la ficha de Amazon cuando se confirme.
-      De momento enlaza al perfil oficial, donde está el enlace de compra. */
-  amazonUrl: 'https://www.instagram.com/factorbianco/',
+  /** Enlace oficial de Amazon del libro, del perfil @factorbianco */
+  amazonUrl: 'https://a.co/d/0hDBpo1i',
   buyButtonText: 'Comprar en Amazon',
   format: 'V Edición · Caracas, agosto de 2026',
   pages: 'Escuela Bianco · CIPPSV',
@@ -38,6 +37,10 @@ export const book = {
 
 export const authorBio = {
   heading: 'Sobre el autor',
+  /** Foto profesional del autor: guarda el archivo en public/autor.jpg
+      y pon aquí '/autor.jpg'. Vacío = monograma elegante. */
+  photo: '',
+  photoAlt: 'Dr. Fernando José Bianco Colmenares',
   paragraphs: [
     'El Dr. Fernando José Bianco Colmenares es médico cirujano por la Universidad Central de Venezuela (1967), especialista en Psiquiatría por Temple University, Filadelfia (1972), doctor en Medicina y especialista en Sexología Médica. En 1975 fundó en Caracas el Centro de Investigaciones Psiquiátricas, Psicológicas y Sexológicas de Venezuela (CIPPSV), institución pionera en el estudio científico de la sexología.',
     'Fue presidente de la Asociación Mundial de Sexología (1985–1989) y de la Federación Latinoamericana de Sociedades de Sexología y Educación Sexual, y es autor, entre otras obras, del «Manual Diagnóstico en Sexología» y de «Avances en sexología médica». Su trabajo ha formado a generaciones de especialistas y defiende una idea sencilla y poderosa: comprender antes que juzgar.',
