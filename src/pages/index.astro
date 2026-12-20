@@ -52,10 +52,11 @@ const faqSchema = {
           <strong>{book.rating}</strong> · {book.reviewCount}
         </p>
         <div class="hero-actions">
-          <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+          <a class="btn btn-amazon" href={book.amazonUrl} target="_blank" rel="noopener">
             {book.buyButtonText}
           </a>
-          <a class="btn btn-ghost" href="#extracto">Leer el primer capítulo</a>
+          <a class="btn btn-ghost" href="#extracto">Leer la idea central</a>
+          <p class="cta-note">Compra segura en Amazon · Premio Rubén Hernández al Libro del Año</p>
         </div>
         <div class="book-meta">
           <ul>
@@ -76,7 +77,7 @@ const faqSchema = {
       <h2>De qué trata</h2>
       {book.synopsis.map((paragraph) => <p>{paragraph}</p>)}
       <p style="margin-top: 1.6rem;">
-        <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+        <a class="btn btn-amazon" href={book.amazonUrl} target="_blank" rel="noopener">
           {book.buyButtonText}
         </a>
       </p>
@@ -92,7 +93,7 @@ const faqSchema = {
         {learnings.map((item) => <li>{item}</li>)}
       </ul>
       <p>
-        <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+        <a class="btn btn-amazon" href={book.amazonUrl} target="_blank" rel="noopener">
           {book.buyButtonText}
         </a>
       </p>
@@ -109,7 +110,7 @@ const faqSchema = {
         {excerpt.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <p style="margin-top: 1.6rem;">
-        <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+        <a class="btn btn-amazon" href={book.amazonUrl} target="_blank" rel="noopener">
           {excerpt.ctaText}
         </a>
       </p>
@@ -258,7 +259,7 @@ const faqSchema = {
         «{site.bookTitle}» está disponible en Amazon en {book.format.toLowerCase()}.
         Pídelo ahora y recíbelo en casa o en tu lector.
       </p>
-      <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+      <a class="btn btn-amazon" href={book.amazonUrl} target="_blank" rel="noopener">
         {book.buyButtonText}
       </a>
     </div>

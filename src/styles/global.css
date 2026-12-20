@@ -580,3 +580,33 @@ a:hover { color: var(--accent-dark); }
   color: var(--accent);
   font-weight: 700; font-size: 0.85rem;
 }
+
+/* Botón de compra estilo Amazon: amarillo oficial, texto oscuro */
+.btn-amazon {
+  background: #ffd814;
+  color: #0f1111;
+  border: 1px solid #fcd200;
+  box-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
+  font-weight: 600;
+}
+.btn-amazon:hover {
+  background: #f7ca00;
+  color: #0f1111;
+  border-color: #f2c200;
+}
+.btn-amazon:active { background: #f0b800; }
+.btn-amazon:focus-visible {
+  outline: 3px solid #007185;
+  outline-offset: 2px;
+}
+.cta .btn-amazon { background: #ffd814; color: #0f1111; }
+.cta .btn-amazon:hover { background: #f7ca00; color: #0f1111; }
+.cta-note {
+  margin-top: 0.9rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+/* Jerarquía: el CTA principal manda, el secundario acompaña */
+.hero .btn-amazon { font-size: 1.05rem; padding: 1rem 2.2rem; }
+.btn-ghost { border-color: var(--line); color: var(--ink-soft); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--accent-dark); }

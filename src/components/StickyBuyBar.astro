@@ -8,7 +8,7 @@ import { site, book } from '../config';
     <strong>{site.bookTitle}</strong>
     <span>★ {book.rating} · {book.reviewCount}</span>
   </div>
-  <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+  <a class="btn btn-amazon" href={book.amazonUrl} target="_blank" rel="noopener">
     {book.buyButtonText}
   </a>
 </div>
