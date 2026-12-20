@@ -124,13 +124,13 @@ export const faqs = [
 ];
 
 export const newsletter = {
-  heading: 'Recibe las novedades del Dr. Bianco',
-  text: 'Déjanos tu email y te avisamos de presentaciones, nuevas ediciones y actividades de la Escuela Bianco y el CIPPSV. Sin spam.',
-  buttonText: 'Quiero enterarme',
+  heading: 'Lee gratis la idea central del libro',
+  text: 'Déjanos tu email y te enviamos el resumen de la Teoría de la Variante Fisiológica: la definición, el experimento de 1973 y la Ley de Bianco. Además, novedades de la Escuela Bianco. Sin spam.',
+  buttonText: 'Enviarme el resumen gratis',
   privacyNote:
     'Al suscribirte aceptas recibir correos sobre la obra del autor. Puedes darte de baja cuando quieras.',
   formAction: '',
-  emailFieldName: 'EMAIL',
+  emailFieldName: 'email',
 };
 
 export const analytics = {

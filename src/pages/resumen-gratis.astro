@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, book } from '../config';
+---
+
+<BaseLayout
+  title={`Resumen gratuito — ${site.bookTitle}`}
+  description="Resumen de la Teoría de la Variante Fisiológica del Dr. Fernando José Bianco Colmenares."
+>
+  <section class="section">
+    <div class="wrap prose" style="max-width: 44rem;">
+      <p class="eyebrow">Resumen gratuito</p>
+      <h1>La idea central de la Teoría de la Variante Fisiológica</h1>
+      <p>
+        Gracias por tu interés. Esto es un resumen de divulgación de la obra
+        del {site.author}; el desarrollo completo, con el experimento,
+        los postulados y las aplicaciones clínicas, está en el libro.
+      </p>
+      <h2>1. La definición</h2>
+      <p>
+        «La variante fisiológica es la condición de variabilidad del
+        organismo que le permite funcionar.» Aplicada al sexo y su función,
+        significa que toda persona posee la condición de responder ante la
+        estimulación sexual, y que esa respuesta se modula entre lo
+        fisiológico y lo sociocultural.
+      </p>
+      <h2>2. El experimento de 1973</h2>
+      <p>
+        Entre febrero y diciembre de 1973, en el servicio de Psiquiatría del
+        Hospital Universitario de Caracas, el Dr. Bianco diseñó el
+        experimento que dio origen a la teoría: el punto de partida de cinco
+        décadas de trabajo de la Escuela Bianco.
+      </p>
+      <h2>3. La Ley de Bianco</h2>
+      <p>
+        «A mayor discriminación, menor variabilidad fisiológica del sexo y
+        su función.» Cuando la cultura castiga, la respuesta se estrecha;
+        cuando comprende, florece.
+      </p>
+      <h2>4. Dos miradas que no se confunden</h2>
+      <p>
+        Lo sano y lo enfermo se juzgan con criterio fisiológico; lo aceptado
+        y lo rechazado, con criterio sociocultural. Confundirlos es el origen
+        de muchos diagnósticos y prejuicios. Separarlos es el corazón del
+        libro.
+      </p>
+      <p style="margin-top:2.5rem">
+        <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+          Quiero el libro completo en Amazon
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
