@@ -1,22 +1,12 @@
 ---
 import { site } from '../config';
-
-/*
-  Portada sin imagen externa.
-  Cuando tengas la portada real:
-  1. Guarda la imagen en public/portada.jpg
-  2. Sustituye este componente por:
-     <img src="/portada.jpg" alt={`Portada de ${site.bookTitle}`} />
-     con la clase que prefieras (p. ej. .book-cover-img en global.css).
-*/
 ---
 
-<div class="book-cover" role="img" aria-label={`Portada de ${site.bookTitle}`}>
-  <div class="cover-author">{site.author}</div>
-  <div>
-    <div class="cover-title">{site.bookTitle}</div>
-    <div class="cover-rule"></div>
-    <div class="cover-note">Escuela Bianco · CIPPSV</div>
-  </div>
-  <div class="cover-author">V Edición · 2026</div>
-</div>
+<img
+  class="book-cover-img"
+  src="/portada.svg"
+  alt={`Portada de «${site.bookTitle}», de ${site.author}`}
+  width="690"
+  height="1065"
+  loading="eager"
+/>

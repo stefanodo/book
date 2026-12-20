@@ -37,9 +37,9 @@ export const book = {
 
 export const authorBio = {
   heading: 'Sobre el autor',
-  /** Foto profesional del autor: guarda el archivo en public/autor.jpg
-      y pon aquí '/autor.jpg'. Vacío = monograma elegante. */
-  photo: '',
+  /** Foto profesional del autor: guarda el archivo en public/autor.svg
+      y pon aquí '/autor.svg'. Vacío = monograma elegante. */
+  photo: '/autor.svg',
   photoAlt: 'Dr. Fernando José Bianco Colmenares',
   paragraphs: [
     'El Dr. Fernando José Bianco Colmenares es médico cirujano por la Universidad Central de Venezuela (1967), especialista en Psiquiatría por Temple University, Filadelfia (1972), doctor en Medicina y especialista en Sexología Médica. En 1975 fundó en Caracas el Centro de Investigaciones Psiquiátricas, Psicológicas y Sexológicas de Venezuela (CIPPSV), institución pionera en el estudio científico de la sexología.',
