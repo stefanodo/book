@@ -17,7 +17,53 @@
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --max: 72rem;
+  color-scheme: light;
 }
+
+/* Modo oscuro */
+:root[data-theme='dark'] {
+  --bg: #171410;
+  --surface: #211c16;
+  --ink: #f3ead9;
+  --ink-soft: #d8cbb2;
+  --muted: #a99a7d;
+  --line: #3a3226;
+  --accent: #d99a63;
+  --accent-dark: #e8b07e;
+  --dark: #f3ead9;
+  color-scheme: dark;
+}
+:root[data-theme='dark'] .btn { color: #171410; }
+:root[data-theme='dark'] .btn:hover { background: var(--accent); color: #171410; }
+:root[data-theme='dark'] .btn-ghost { color: var(--ink); border-color: var(--ink); }
+:root[data-theme='dark'] .btn-ghost:hover { background: var(--ink); color: #171410; }
+:root[data-theme='dark'] .cta { background: #211c16; border-block: 1px solid var(--line); }
+:root[data-theme='dark'] .cta .btn { background: #f3ead9; color: #171410; }
+:root[data-theme='dark'] .cta .btn:hover { background: #fff; }
+body, .site-header, .section-alt, .review-card, .post-card, .excerpt,
+.audience-card, .post-cta, .sticky-buy, .newsletter-form input[type='email'] {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Botón de tema */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme='dark'] .theme-toggle .icon-sun { display: block; }
+:root[data-theme='dark'] .theme-toggle .icon-moon { display: none; }
+.site-nav { align-items: center; }
 
 * { box-sizing: border-box; }
 
