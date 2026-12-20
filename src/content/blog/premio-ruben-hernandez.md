@@ -10,3 +10,5 @@ Reconocimiento internacional para la Escuela Bianco. El Dr. Fernando José Bianc
 El galardón, entregado junto a representantes de FLASSES, reconoce más de cinco décadas de trabajo para hacer de la sexología una ciencia con campo de acción independiente, desde el experimento de la variante fisiológica de 1973 hasta esta quinta edición.
 
 Un legado que trasciende el tiempo, ahora al alcance de cualquier lector en Amazon.
+
+[Puedes ver la publicación oficial del reconocimiento en Instagram](https://www.instagram.com/p/De-PRheuXeE/).
