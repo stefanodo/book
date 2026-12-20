@@ -567,3 +567,16 @@ a:hover { color: var(--accent-dark); }
 .book-cover-img { height: auto; }
 .book-cover-img { max-width: 400px; border-radius: 18px; }
 @media (max-width: 760px) { .book-cover-img { max-width: 320px; } }
+
+.learnings { list-style: none; padding: 0; margin: 1.6rem 0 2rem; display: grid; gap: 0.9rem; }
+.learnings li { padding-left: 2rem; position: relative; }
+.learnings li::before {
+  content: '✓';
+  position: absolute; left: 0; top: 0;
+  width: 1.4rem; height: 1.4rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent);
+  font-weight: 700; font-size: 0.85rem;
+}

@@ -145,3 +145,35 @@ export const contact = {
     { name: 'CIPPSV', url: 'https://cippsv.com.ve/' },
   ],
 };
+
+/** Qué se lleva el lector: beneficios concretos */
+export const learnings = [
+  'La definición de variante fisiológica y el experimento de 1973 que la fundamenta',
+  'La Ley de Bianco: cómo la discriminación estrecha la respuesta sexual',
+  'La distinción entre lo sano/enfermo y lo aceptado/rechazado, sin confundirlos',
+  'Definiciones, conceptos, postulados, axiomas y principios de la teoría',
+  'Aplicaciones clínicas para diagnóstico y tratamiento en sexología médica',
+  'Por qué la sexología es un campo científico independiente',
+];
+
+/** Otros libros del autor: venta cruzada con enlaces oficiales */
+export const otherBooks = [
+  {
+    title: 'Manual Diagnóstico en Sexología · MDS IV',
+    text: 'Cuarta edición del manual de referencia para el diagnóstico en sexología médica, presentado por la Escuela Bianco.',
+    url: 'https://a.co/d/06YHDICj',
+    cta: 'Ver en Amazon',
+  },
+  {
+    title: 'Manual de Sexología',
+    text: 'La obra práctica de la Escuela Bianco para profesionales y estudiantes de la sexología clínica.',
+    url: 'https://a.co/d/0gMyyKIO',
+    cta: 'Ver en Amazon',
+  },
+  {
+    title: 'Avances en sexología médica',
+    text: 'Editorial Síntesis, 2015. Una puesta al día de la disciplina de la mano de uno de sus pioneros.',
+    url: 'https://www.instagram.com/factorbianco/',
+    cta: 'Más en @factorbianco',
+  },
+];

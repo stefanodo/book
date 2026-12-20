@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BookCover from '../components/BookCover.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import StickyBuyBar from '../components/StickyBuyBar.astro';
-import { site, book, authorBio, reviews, excerpt, audience, faqs } from '../config';
+import { site, book, authorBio, reviews, excerpt, audience, faqs, learnings, otherBooks } from '../config';
 
 // Datos estructurados schema.org (Book + autor) para SEO
 const schema = {
@@ -16,21 +16,28 @@ const schema = {
   bookFormat: 'https://schema.org/Paperback',
   publisher: { '@type': 'Organization', name: book.publisher },
   ...(book.isbn ? { isbn: book.isbn } : {}),
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: book.rating.replace(',', '.'),
-    reviewCount: book.reviewCount.replace(/\D/g, '') || '1',
-  },
+  award: 'Premio Rubén Hernández al Libro del Año 2026',
+  offers: { '@type': 'Offer', url: book.amazonUrl, availability: 'https://schema.org/InStock' },
   offers: {
     '@type': 'Offer',
     url: book.amazonUrl,
     availability: 'https://schema.org/InStock',
   },
 };
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <BaseLayout>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- Hero orientado a venta -->
   <section class="hero">
@@ -69,6 +76,22 @@ const schema = {
       <h2>De qué trata</h2>
       {book.synopsis.map((paragraph) => <p>{paragraph}</p>)}
       <p style="margin-top: 1.6rem;">
+        <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+          {book.buyButtonText}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Qué aprenderás -->
+  <section class="section" id="aprenderas">
+    <div class="wrap prose">
+      <p class="eyebrow">Dentro del libro</p>
+      <h2>Qué te llevas al leerlo</h2>
+      <ul class="learnings">
+        {learnings.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>
         <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
           {book.buyButtonText}
         </a>
@@ -191,6 +214,25 @@ const schema = {
 
   <!-- Captura de email -->
   <NewsletterForm />
+
+  <!-- Otros libros del autor -->
+  <section class="section" id="otros-libros">
+    <div class="wrap">
+      <p class="eyebrow">Biblioteca Bianco</p>
+      <h2>Otros libros del Dr. Bianco</h2>
+      <div class="cards">
+        {
+          otherBooks.map((b) => (
+            <article class="card">
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+              <a href={b.url} target="_blank" rel="noopener">{b.cta} →</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   <!-- Preguntas frecuentes -->
   <section class="section section-alt" id="faq">
