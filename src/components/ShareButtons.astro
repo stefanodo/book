@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  url: string;
+}
+
+const { title, url } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+
+const links = [
+  { name: 'X', href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}` },
+  { name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}` },
+  { name: 'WhatsApp', href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}` },
+  { name: 'Telegram', href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}` },
+  { name: 'Email', href: `mailto:?subject=${encodedTitle}&body=${encodedUrl}` },
+];
+---
+
+<div class="share">
+  <span>Compartir:</span>
+  {
+    links.map((link) => (
+      <a href={link.href} target="_blank" rel="noopener">
+        {link.name}
+      </a>
+    ))
+  }
+</div>

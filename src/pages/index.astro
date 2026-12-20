@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookCover from '../components/BookCover.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import StickyBuyBar from '../components/StickyBuyBar.astro';
+import { site, book, authorBio, reviews, excerpt, audience, faqs } from '../config';
+
+// Datos estructurados schema.org (Book + autor) para SEO
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: site.bookTitle,
+  author: { '@type': 'Person', name: site.author },
+  description: site.description,
+  inLanguage: 'es',
+  bookFormat: 'https://schema.org/Paperback',
+  publisher: { '@type': 'Organization', name: book.publisher },
+  ...(book.isbn ? { isbn: book.isbn } : {}),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: book.rating.replace(',', '.'),
+    reviewCount: book.reviewCount.replace(/\D/g, '') || '1',
+  },
+  offers: {
+    '@type': 'Offer',
+    url: book.amazonUrl,
+    availability: 'https://schema.org/InStock',
+  },
+};
+---
+
+<BaseLayout>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <!-- Hero orientado a venta -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Ya a la venta</p>
+        <p class="author-line">{site.author}</p>
+        <h1>{site.bookTitle}</h1>
+        <p class="tagline">{site.tagline}</p>
+        <p class="social-proof">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <strong>{book.rating}</strong> · {book.reviewCount}
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+            {book.buyButtonText}
+          </a>
+          <a class="btn btn-ghost" href="#extracto">Leer el primer capítulo</a>
+        </div>
+        <div class="book-meta">
+          <ul>
+            <li>{book.format}</li>
+            <li>{book.pages}</li>
+            <li>{book.publisher}</li>
+          </ul>
+        </div>
+      </div>
+      <BookCover />
+    </div>
+  </section>
+
+  <!-- Sinopsis -->
+  <section class="section section-alt" id="sinopsis">
+    <div class="wrap prose">
+      <p class="eyebrow">Sinopsis</p>
+      <h2>De qué trata</h2>
+      {book.synopsis.map((paragraph) => <p>{paragraph}</p>)}
+      <p style="margin-top: 1.6rem;">
+        <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+          {book.buyButtonText}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Extracto -->
+  <section class="section" id="extracto">
+    <div class="wrap prose">
+      <p class="eyebrow">Extracto</p>
+      <h2>{excerpt.heading}</h2>
+      <p>{excerpt.intro}</p>
+      <div class="excerpt">
+        {excerpt.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <p style="margin-top: 1.6rem;">
+        <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+          {excerpt.ctaText}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Para quién es -->
+  <section class="section section-alt" id="para-quien">
+    <div class="wrap">
+      <p class="eyebrow">Lectores</p>
+      <h2>{audience.heading}</h2>
+      <div class="audience-grid">
+        {
+          audience.items.map((item) => (
+            <article class="audience-card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Reseñas -->
+  <section class="section" id="resenas">
+    <div class="wrap">
+      <p class="eyebrow">Reseñas</p>
+      <h2>Lo que dicen los lectores</h2>
+      <div class="reviews-grid">
+        {
+          reviews.map((review) => (
+            <figure class="review-card">
+              <div class="stars" aria-hidden="true">★★★★★</div>
+              <blockquote>{review.quote}</blockquote>
+              <figcaption>{review.source}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Autora -->
+  <section class="section section-alt" id="autor">
+    <div class="wrap prose">
+      <p class="eyebrow">{authorBio.heading}</p>
+      <h2>{site.author}</h2>
+      {authorBio.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <!-- Captura de email -->
+  <NewsletterForm />
+
+  <!-- Preguntas frecuentes -->
+  <section class="section section-alt" id="faq">
+    <div class="wrap prose">
+      <p class="eyebrow">Dudas</p>
+      <h2>Preguntas frecuentes</h2>
+      {
+        faqs.map((faq) => (
+          <details class="faq">
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Llamada final -->
+  <section class="cta">
+    <div class="wrap">
+      <h2>Empieza a leerlo hoy</h2>
+      <p>
+        «{site.bookTitle}» está disponible en Amazon en {book.format.toLowerCase()}.
+        Pídelo ahora y recíbelo en casa o en tu lector.
+      </p>
+      <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+        {book.buyButtonText}
+      </a>
+    </div>
+  </section>
+
+  <StickyBuyBar />
+</BaseLayout>

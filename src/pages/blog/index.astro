@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title={`Blog — ${site.author}`}
+  description={`Notas, lecturas y novedades de ${site.author}, autor de «${site.bookTitle}».`}
+>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Blog</p>
+      <h1>Notas del autor</h1>
+      <p class="prose">
+        Apuntes sobre escritura, lecturas y el camino del libro. Suscríbete por
+        <a href="/rss.xml">RSS</a> para no perderte ninguna entrada.
+      </p>
+
+      <ul class="post-list">
+        {
+          posts.map((post) => (
+            <li class="post-card">
+              <span class="post-date">{formatDate(post.data.pubDate)}</span>
+              <h3>
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+              </h3>
+              <p>{post.data.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

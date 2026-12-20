@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site, book } from '../../config';
+import ShareButtons from '../../components/ShareButtons.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title={`${post.data.title} — Blog de ${site.author}`}
+  description={post.data.description}
+>
+  <article class="wrap article">
+    <a class="back-link" href="/blog">← Volver al blog</a>
+    <h1>{post.data.title}</h1>
+    <span class="post-date">{formatDate(post.data.pubDate)}</span>
+    <div class="article-body">
+      <Content />
+    </div>
+    <ShareButtons title={post.data.title} url={new URL(Astro.url.pathname, Astro.site).href} />
+    <aside class="post-cta">
+      <p>
+        ¿Aún no has leído «{site.bookTitle}»? Empieza por el
+        <a href="/#extracto">primer capítulo</a> o consíguelo directamente.
+      </p>
+      <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+        {book.buyButtonText}
+      </a>
+    </aside>
+  </article>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import { site, book } from '../config';
+---
+
+<!-- Barra fija de compra: solo visible en móvil, para tener el botón siempre a mano -->
+<div class="sticky-buy">
+  <div class="sticky-buy-info">
+    <strong>{site.bookTitle}</strong>
+    <span>★ {book.rating} · {book.reviewCount}</span>
+  </div>
+  <a class="btn" href={book.amazonUrl} target="_blank" rel="noopener">
+    {book.buyButtonText}
+  </a>
+</div>

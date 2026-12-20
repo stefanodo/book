@@ -1,0 +1,37 @@
+---
+import { newsletter } from '../config';
+
+/*
+  Formulario de captura de email sin backend.
+  Para conectarlo a Mailchimp/Buttondown/etc., pega la URL de acción
+  en `newsletter.formAction` dentro de src/config.ts (ver README).
+*/
+const action = newsletter.formAction || undefined;
+---
+
+<section class="section newsletter" id="newsletter">
+  <div class="wrap prose" style="margin-inline: auto; text-align: center;">
+    <p class="eyebrow">Lista de correo</p>
+    <h2>{newsletter.heading}</h2>
+    <p>{newsletter.text}</p>
+    <form
+      class="newsletter-form"
+      action={action}
+      method="post"
+      target="_blank"
+      novalidate={false}
+    >
+      <label class="visually-hidden" for="newsletter-email">Tu email</label>
+      <input
+        id="newsletter-email"
+        type="email"
+        name={newsletter.emailFieldName}
+        placeholder="tu@email.com"
+        required
+        autocomplete="email"
+      />
+      <button class="btn" type="submit">{newsletter.buttonText}</button>
+    </form>
+    <p class="privacy-note">{newsletter.privacyNote}</p>
+  </div>
+</section>

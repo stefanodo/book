@@ -1,0 +1,18 @@
+---
+import { site, contact } from '../config';
+
+const year = new Date().getFullYear();
+const socials = contact.socials.filter((s) => s.url);
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      © {year} {site.author} · <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </div>
+    <nav class="footer-socials" aria-label="Redes sociales">
+      {socials.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.name}</a>)}
+      <a href="/rss.xml">RSS</a>
+    </nav>
+  </div>
+</footer>
