@@ -565,3 +565,5 @@ a:hover { color: var(--accent-dark); }
 @media (max-width: 760px) { .institution-grid { grid-template-columns: 1fr; } }
 
 .book-cover-img { height: auto; }
+.book-cover-img { max-width: 400px; border-radius: 18px; }
+@media (max-width: 760px) { .book-cover-img { max-width: 320px; } }
