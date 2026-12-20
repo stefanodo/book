@@ -2,7 +2,7 @@
  * ============================================================
  *  CONFIGURACIÓN CENTRAL — Dr. Fernando José Bianco Colmenares
  *  «Teoría de la Variante Fisiológica Aplicada al Sexo y la
- *  Función Sexual», V Edición (Caracas, agosto de 2026).
+ *  Función Sexual», V Edición (Caracas, agosto de 2025).
  *  Pendiente: enlace exacto de Amazon, precio y páginas de la
  *  ficha (Amazon bloqueó la consulta automática el 21-12-2026).
  * ============================================================
@@ -22,7 +22,7 @@ export const book = {
   /** Enlace oficial de Amazon del libro, del perfil @factorbianco */
   amazonUrl: 'https://a.co/d/0hDBpo1i',
   buyButtonText: 'Comprar en Amazon',
-  format: 'V Edición · Caracas, agosto de 2026',
+  format: 'V Edición · Caracas, agosto de 2025',
   pages: 'Escuela Bianco · CIPPSV',
   publisher: 'CIPPSV — Escuela Bianco',
   rating: '★',
@@ -103,7 +103,7 @@ export const audience = {
 export const faqs = [
   {
     q: '¿Qué edición es esta?',
-    a: 'La quinta edición, publicada en Caracas en agosto de 2026 por la Escuela Bianco / CIPPSV, con la teoría actualizada.',
+    a: 'La quinta edición, publicada en Caracas en agosto de 2025 por la Escuela Bianco / CIPPSV, con la teoría actualizada.',
   },
   {
     q: '¿Dónde puedo comprarlo?',
