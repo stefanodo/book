@@ -1,178 +1,144 @@
 /**
  * ============================================================
- *  CONFIGURACIÓN CENTRAL DE LA PÁGINA DEL LIBRO
- * ============================================================
- *  TODO el contenido actual es FICTICIO y está listo para
- *  sustituir por los datos reales del libro y el autor.
- *  Edita SOLO este archivo para personalizar la página:
- *  título, autor, sinopsis, extracto, reseñas, enlace de
- *  Amazon, redes, etc. Ver la lista de sustitución en el README.
+ *  CONFIGURACIÓN CENTRAL — Dr. Fernando José Bianco Colmenares
+ *  «Teoría de la Variante Fisiológica Aplicada al Sexo y la
+ *  Función Sexual», V Edición (Caracas, agosto de 2026).
+ *  Pendiente: enlace exacto de Amazon, precio y páginas de la
+ *  ficha (Amazon bloqueó la consulta automática el 21-12-2026).
  * ============================================================
  */
 
 export const site = {
-  /** Título del libro (ficticio, sustituir) */
-  bookTitle: 'La casa de las mareas',
-  /** Nombre del autor o autora (ficticio, sustituir) */
-  author: 'Elena Vidal',
-  /** Frase gancho que aparece bajo el título en la portada */
+  bookTitle: 'Teoría de la Variante Fisiológica',
+  author: 'Dr. Fernando José Bianco Colmenares',
   tagline:
-    'Tres hermanas, una casa frente al mar y un secreto que la marea devuelve cada verano.',
-  /** Descripción corta para buscadores y redes sociales (máx. ~160 caracteres) */
+    'Aplicada al sexo y la función sexual. La obra fundamental de la Escuela Bianco, en su quinta edición.',
   description:
-    'Página oficial de «La casa de las mareas», la novela de Elena Vidal. Lee el primer capítulo, descubre las reseñas y consíguela en Amazon.',
-  /** Idioma de la página */
+    'Página oficial de «Teoría de la Variante Fisiológica Aplicada al Sexo y la Función Sexual» (V Edición), del Dr. Fernando José Bianco Colmenares. Premio Rubén Hernández al Libro del Año. Disponible en Amazon.',
   lang: 'es',
 };
 
 export const book = {
-  /**
-   * Enlace de compra en Amazon (ficticio, sustituir por la URL real
-   * del libro en Amazon España).
-   */
-  amazonUrl: 'https://www.amazon.es/dp/EJEMPLO',
-  /** Texto del botón de compra */
+  /** TODO: sustituir por la URL exacta de la ficha de Amazon cuando se confirme.
+      De momento enlaza al perfil oficial, donde está el enlace de compra. */
+  amazonUrl: 'https://www.instagram.com/factorbianco/',
   buyButtonText: 'Comprar en Amazon',
-  /** Datos de la edición (ficticios, sustituir) */
-  format: 'Tapa blanda y ebook',
-  pages: '384 páginas',
-  publisher: 'Editorial Brisa',
-  /** Prueba social ficticia: sustituir por la nota y reseñas reales de Amazon */
-  rating: '4,7',
-  reviewCount: '128 reseñas en Amazon',
-  /** ISBN si lo tienes (para datos estructurados SEO); vacío si no */
+  format: 'V Edición · Caracas, agosto de 2026',
+  pages: 'Escuela Bianco · CIPPSV',
+  publisher: 'CIPPSV — Escuela Bianco',
+  rating: '★',
+  reviewCount: 'Premio Rubén Hernández al Libro del Año 2026',
   isbn: '',
-  /** Sinopsis: un párrafo por elemento del array */
   synopsis: [
-    'Cuando Clara recibe la llamada que lleva veinte años temiendo, sabe que tendrá que volver a la casa de las mareas: la casa familiar de la costa gallega donde ella y sus hermanas pasaban los veranos, y donde una noche de agosto de 2004 desapareció su hermano pequeño sin dejar rastro.',
-    'Lucía, la mayor, quiere vender la casa antes de que se la coma el mar. Nora, la pequeña, se niega a pisarla. Y Clara, atrapada entre las dos, empieza a encontrar en cada habitación una pista de lo que realmente ocurrió aquella noche: una fotografía con una fecha imposible, una carta que nadie recuerda haber escrito, una marea que devuelve objetos que deberían seguir bajo el agua.',
-    '«La casa de las mareas» es una novela sobre la memoria, la culpa y los lazos que ni el tiempo ni el mar consiguen deshacer. Una historia que se lee con el corazón en un puño y se cierra con lágrimas de las buenas.',
+    '¿Y si la respuesta a cómo funciona la sexualidad humana estuviera en la propia fisiología? Esa es la pregunta que el Dr. Fernando José Bianco Colmenares lleva respondiendo desde 1973, cuando diseñó el experimento de la variante fisiológica, y que esta quinta edición presenta actualizada y completa.',
+    'La Teoría de la Variante Fisiológica sostiene que el sexo y su función se comprenden desde la condición de variabilidad del organismo: la capacidad natural de responder, que la cultura y la discriminación pueden estrechar o dejar florecer. De ahí su ley más citada: a mayor discriminación, menor variabilidad fisiológica del sexo y su función.',
+    'Con definiciones, conceptos, postulados, axiomas, leyes y principios, la obra construye un marco formal y explicativo para estudiar el sexo y la función sexual como campo científico independiente: la base teórica de la Escuela Bianco y de generaciones de médicos sexólogos formados en el CIPPSV. Ciencia al servicio de la comprensión del ser humano.',
   ],
 };
 
 export const authorBio = {
-  heading: 'Sobre la autora',
-  /** Biografía ficticia: un párrafo por elemento del array */
+  heading: 'Sobre el autor',
   paragraphs: [
-    'Elena Vidal nació en A Coruña en 1982 y creció entre veranos de salitre y bibliotecas de barrio. Periodista de formación, ha trabajado quince años contando historias ajenas antes de atreverse con la suya.',
-    '«La casa de las mareas» es su primera novela, escrita a lo largo de tres veranos en la misma costa que la inspira. Vive en Madrid, pero en cuanto puede se escapa al norte, donde el mar sigue guardando sus secretos.',
+    'El Dr. Fernando José Bianco Colmenares es médico cirujano por la Universidad Central de Venezuela (1967), especialista en Psiquiatría por Temple University, Filadelfia (1972), doctor en Medicina y especialista en Sexología Médica. En 1975 fundó en Caracas el Centro de Investigaciones Psiquiátricas, Psicológicas y Sexológicas de Venezuela (CIPPSV), institución pionera en el estudio científico de la sexología.',
+    'Fue presidente de la Asociación Mundial de Sexología (1985–1989) y de la Federación Latinoamericana de Sociedades de Sexología y Educación Sexual, y es autor, entre otras obras, del «Manual Diagnóstico en Sexología» y de «Avances en sexología médica». Su trabajo ha formado a generaciones de especialistas y defiende una idea sencilla y poderosa: comprender antes que juzgar.',
   ],
 };
 
-/** Reseñas ficticias: sustituir por reseñas reales */
+/** Reconocimientos y citas públicas sobre la obra */
 export const reviews = [
   {
     quote:
-      '«Una novela que huele a mar y a infancia. Elena Vidal escribe con una delicadeza que desarma: imposible soltarla.»',
-    source: 'Revista Letras del Norte',
+      '«Premio Rubén Hernández al Libro del Año por “Teoría de la Variante Fisiológica”, en el Congreso Latinoamericano de Sexología y Educación Sexual, Ciudad de México.»',
+    source: 'FLASSES · 2026',
   },
   {
     quote:
-      '«El misterio te atrapa en el primer capítulo, pero lo que te queda dentro es la historia de las tres hermanas. Preciosa.»',
-    source: 'Club de Lectura Entre Líneas',
+      '«Una figura internacionalmente reconocida: de los sexólogos que han trabajado para hacer de la sexología una ciencia con campo de acción independiente.»',
+    source: 'Manual de Técnicas en Sexología Médica · CIPPSV',
   },
   {
     quote:
-      '«De esos libros que se recomiendan en voz baja, como un secreto. El final me dejó mirando al vacío un buen rato.»',
-    source: 'Blog Páginas y Mareas',
+      '«La ciencia al servicio de la comprensión del ser humano.»',
+    source: 'Dr. Fernando José Bianco Colmenares',
   },
 ];
 
-/** Extracto: «Lee el primer capítulo» (ficticio, sustituir por el real) */
 export const excerpt = {
-  heading: 'Lee el primer capítulo',
+  heading: 'La idea central',
   intro:
-    'Empieza a leer ahora mismo. Si el primer capítulo te atrapa, el resto te espera en Amazon.',
+    'El corazón de la teoría, en pocas líneas. El desarrollo completo —experimento, postulados y aplicaciones clínicas— está en el libro.',
   paragraphs: [
-    '«La casa olía igual que siempre: a madera húmeda, a sal y a las galletas de anís que la abuela escondía en la lata azul. Clara dejó la maleta en el recibidor y se quedó quieta, escuchando. Veinte años después, la casa seguía respirando al ritmo de las mareas, como si nada hubiera pasado. Como si Tomás fuera a bajar las escaleras de un momento a otro, descalzo y con el pelo mojado.»',
-    '«—No deberías haber venido sola —dijo Lucía desde la cocina, sin mirarla—. Esta casa no perdona a quien la deja.»',
-    'Clara sonrió sin ganas. Fuera, la marea empezaba a retirarse y dejaba al descubierto las rocas negras de la cala, brillantes como lomos de animales dormidos. En alguna parte de aquella orilla, lo sabía, seguía esperando la verdad.',
+    '«La variante fisiológica es la condición de variabilidad del organismo que le permite funcionar. Aplicada al sexo y su función, explica por qué toda persona posee la condición de responder ante la estimulación sexual, y cómo esa respuesta se modula entre lo fisiológico y lo sociocultural.»',
+    '«A mayor discriminación, menor variabilidad fisiológica del sexo y su función.» — Ley de Bianco',
+    'Desde esa base, la Escuela Bianco distingue entre lo sano y lo enfermo con criterio fisiológico, y entre lo aceptado y lo rechazado con criterio sociocultural: dos miradas que no deben confundirse si se quiere comprender, diagnosticar y tratar con rigor.',
   ],
-  ctaText: 'Seguir leyendo en Amazon',
+  ctaText: 'Quiero el libro completo',
 };
 
-/** «Para quién es este libro»: perfiles y beneficios (editables) */
 export const audience = {
   heading: 'Para quién es este libro',
   items: [
     {
-      title: 'Para quien busca una historia que atrape',
-      text: 'Capítulos breves y un misterio que se dosifica con maestría: de los que se leen «uno más» hasta las dos de la mañana.',
+      title: 'Para médicos y sexólogos',
+      text: 'El marco teórico de referencia de la Escuela Bianco: definiciones, postulados y leyes para fundamentar diagnóstico y tratamiento.',
     },
     {
-      title: 'Para amantes de las sagas familiares',
-      text: 'Tres hermanas, dos décadas de silencio y una casa que lo ha visto todo. Personajes que se quedan contigo.',
+      title: 'Para psicólogos y terapeutas',
+      text: 'Una mirada fisiológica que complementa la clínica de pareja y de la función sexual, sin prejuicios y con método.',
     },
     {
-      title: 'Para regalar sin fallar',
-      text: 'Emocionante, luminosa y accesible: el regalo perfecto para quien disfruta de la buena narrativa contemporánea.',
+      title: 'Para estudiantes e investigadores',
+      text: 'La obra que ayudó a proclamar la sexología como campo independiente del conocimiento, ahora en su quinta edición.',
     },
     {
-      title: 'Para clubes de lectura',
-      text: 'Memoria, culpa, perdón y los secretos de familia: temas que dan conversación para toda una tarde.',
+      title: 'Para quien quiere comprender',
+      text: 'Ciencia, evidencia y respeto a la naturaleza humana: una lectura que cambia la forma de mirar la sexualidad.',
     },
   ],
 };
 
-/** Preguntas frecuentes (respuestas de ejemplo editables) */
 export const faqs = [
   {
-    q: '¿En qué formatos está disponible?',
-    a: '«La casa de las mareas» está disponible en tapa blanda y en ebook Kindle. Edita esta respuesta en src/config.ts con los formatos reales.',
+    q: '¿Qué edición es esta?',
+    a: 'La quinta edición, publicada en Caracas en agosto de 2026 por la Escuela Bianco / CIPPSV, con la teoría actualizada.',
   },
   {
     q: '¿Dónde puedo comprarlo?',
-    a: 'En Amazon, con el botón de compra de esta página. También puedes pedirlo en tu librería habitual indicando el título y la autora.',
+    a: 'En Amazon, con el botón de compra de esta página. También puedes llegar desde el enlace del perfil oficial de Instagram, @factorbianco.',
   },
   {
-    q: '¿Cuánto tarda el envío?',
-    a: 'Depende de tu zona y de si tienes Amazon Prime; en la ficha de Amazon verás la fecha exacta de entrega. El ebook se descarga al instante.',
+    q: '¿Es un libro solo para especialistas?',
+    a: 'Está escrito con rigor científico y es referencia para profesionales, pero su idea central —comprender la sexualidad desde la fisiología y sin discriminación— interesa a cualquier lector curioso.',
   },
   {
-    q: '¿Puedo leerlo en el móvil o la tablet?',
-    a: 'Sí, la edición Kindle se lee en cualquier dispositivo con la app gratuita de Kindle, además de en lectores Kindle.',
+    q: '¿Qué otros libros tiene el autor?',
+    a: 'Entre otros, el «Manual Diagnóstico en Sexología» (cuya cuarta edición, MDS IV, apareció en 2026) y «Avances en sexología médica» (Editorial Síntesis, 2015).',
   },
   {
-    q: '¿Habrá continuación?',
-    a: 'Elena Vidal ya trabaja en su próxima novela. Suscríbete a la lista de correo de esta página y serás de los primeros en enterarte.',
+    q: '¿Cómo sigo las novedades del autor?',
+    a: 'En su Instagram oficial, @factorbianco, y en los canales del CIPPSV. Suscríbete a la lista de esta página y te avisaremos de presentaciones y nuevas obras.',
   },
 ];
 
-/**
- * Captura de email (sin backend por defecto).
- * Para activarla, pega en `formAction` la URL de acción de tu servicio
- * (Mailchimp, Buttondown, etc.). Ver instrucciones en el README.
- * Si está vacío, el formulario se muestra pero no envía a ningún sitio.
- */
 export const newsletter = {
-  heading: 'Recibe el primer capítulo gratis',
-  text: 'Déjanos tu email y te enviamos el primer capítulo de «La casa de las mareas», además de avisarte de presentaciones, firmas y próximos libros de Elena Vidal. Sin spam.',
-  buttonText: 'Quiero leerlo',
+  heading: 'Recibe las novedades del Dr. Bianco',
+  text: 'Déjanos tu email y te avisamos de presentaciones, nuevas ediciones y actividades de la Escuela Bianco y el CIPPSV. Sin spam.',
+  buttonText: 'Quiero enterarme',
   privacyNote:
-    'Al suscribirte aceptas recibir correos de la autora. Puedes darte de baja cuando quieras.',
+    'Al suscribirte aceptas recibir correos sobre la obra del autor. Puedes darte de baja cuando quieras.',
   formAction: '',
-  /** Nombre del campo de email que espera tu servicio (Mailchimp: EMAIL) */
   emailFieldName: 'EMAIL',
 };
 
-/**
- * Analítica (desactivada por defecto).
- * Rellena UNO de los dos para activarla. Ver README.
- */
 export const analytics = {
-  /** Dominio registrado en Plausible, p. ej. 'nombredelautor.com' */
   plausibleDomain: '',
-  /** ID de Google Analytics 4, p. ej. 'G-XXXXXXXXXX' */
   googleAnalyticsId: '',
 };
 
 export const contact = {
-  /** Email de contacto (ficticio, sustituir) */
-  email: 'hola@elenavidal.example',
-  /** Redes sociales ficticias: deja la URL vacía ('') para ocultar una red */
+  email: '',
   socials: [
-    { name: 'Instagram', url: 'https://www.instagram.com/elenavidal.escribe' },
-    { name: 'X', url: 'https://x.com/elenavidal' },
-    { name: 'YouTube', url: '' },
+    { name: 'Instagram', url: 'https://www.instagram.com/factorbianco/' },
+    { name: 'CIPPSV', url: 'https://cippsv.com.ve/' },
   ],
 };

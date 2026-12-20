@@ -200,7 +200,7 @@ a:hover { color: var(--accent-dark); }
   max-width: 340px;
   margin-inline: auto;
   width: 100%;
-  background: linear-gradient(160deg, #2a2118, var(--dark) 60%);
+  background: linear-gradient(160deg, #5a1f24, #3d1418 60%);
   color: #f3ead9;
   border-radius: 4px 10px 10px 4px;
   box-shadow: 18px 24px 48px rgba(23, 20, 16, 0.28), inset 4px 0 10px rgba(0,0,0,0.45);

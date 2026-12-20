@@ -2,7 +2,7 @@
 import { site } from '../config';
 
 /*
-  Portada provisional sin imagen externa.
+  Portada sin imagen externa.
   Cuando tengas la portada real:
   1. Guarda la imagen en public/portada.jpg
   2. Sustituye este componente por:
@@ -11,12 +11,12 @@ import { site } from '../config';
 */
 ---
 
-<div class="book-cover" role="img" aria-label={`Portada provisional de ${site.bookTitle}`}>
+<div class="book-cover" role="img" aria-label={`Portada de ${site.bookTitle}`}>
   <div class="cover-author">{site.author}</div>
   <div>
     <div class="cover-title">{site.bookTitle}</div>
     <div class="cover-rule"></div>
-    <div class="cover-note">Editorial Brisa</div>
+    <div class="cover-note">Escuela Bianco · CIPPSV</div>
   </div>
-  <div class="cover-author">Novela</div>
+  <div class="cover-author">V Edición · 2026</div>
 </div>
