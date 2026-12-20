@@ -563,3 +563,5 @@ a:hover { color: var(--accent-dark); }
 }
 .institution-stats span { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
 @media (max-width: 760px) { .institution-grid { grid-template-columns: 1fr; } }
+
+.book-cover-img { height: auto; }
