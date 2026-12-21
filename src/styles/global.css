@@ -610,3 +610,38 @@ a:hover { color: var(--accent-dark); }
 .hero .btn-amazon { font-size: 1.05rem; padding: 1rem 2.2rem; }
 .btn-ghost { border-color: var(--line); color: var(--ink-soft); }
 .btn-ghost:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--accent-dark); }
+
+/* ---------- Toque moderno: bento, cristal, reveal ---------- */
+.hero {
+  background:
+    radial-gradient(42rem 24rem at 88% -6%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 62%),
+    radial-gradient(34rem 20rem at -8% 30%, color-mix(in srgb, #7b1e2b 12%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--bg)), var(--bg));
+}
+.site-header {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+.card {
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 1px 2px rgba(7,28,56,.05), 0 12px 32px -12px rgba(7,28,56,.14);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(7,28,56,.06), 0 22px 44px -16px rgba(7,28,56,.22);
+}
+.book-cover-img {
+  box-shadow: 0 30px 60px -18px rgba(7,28,56,.38);
+  transition: transform .4s ease;
+}
+.book-cover-img:hover { transform: translateY(-6px) rotate(-.6deg); }
+.author-photo img, .institution img { border-radius: 20px; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .card, .book-cover-img { transition: none; }
+}
