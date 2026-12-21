@@ -719,3 +719,30 @@ a:hover { color: var(--accent-dark); }
 .book-tile-cta span { display: inline-block; transition: transform 0.25s ease; }
 .book-tile:hover .book-tile-cta span { transform: translateX(4px); }
 @media (max-width: 860px) { .book-shelf { grid-template-columns: 1fr; } .book-tile { min-height: 15rem; } }
+
+/* Cinta en movimiento (scroll-driven, estilo Snapblocks) */
+.award-marquee {
+  overflow: hidden;
+  background: linear-gradient(90deg, #071c38, #0b4ea2, #071c38);
+  color: #fff;
+  padding: 0.85rem 0;
+  white-space: nowrap;
+}
+.award-track {
+  display: inline-flex;
+  animation: award-scroll 36s linear infinite;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.award-track span { padding-right: 0.5rem; }
+@keyframes award-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .award-track { animation: none; } }
+/* Parallax suave de la portada */
+.book-cover-img { will-change: transform; }
+/* Accesibilidad tipo Untitled UI: focos visibles y consistentes */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

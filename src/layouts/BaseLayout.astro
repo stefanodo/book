@@ -104,6 +104,14 @@ const ogImageUrl = new URL(ogImage, Astro.site);
       document.querySelectorAll('section .wrap, .card').forEach((el) => {
         el.classList.add('reveal'); io.observe(el);
       });
+      // Parallax: la portada se mueve con el scroll
+      const cover = document.querySelector('.book-cover-img');
+      if (cover && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        addEventListener('scroll', () => {
+          const y = Math.min(scrollY, 600);
+          cover.style.transform = `translateY(${y * 0.06}px) rotate(${-y * 0.004}deg)`;
+        }, { passive: true });
+      }
     </script>
   </body>
 </html>
