@@ -221,14 +221,18 @@ const faqSchema = {
     <div class="wrap">
       <p class="eyebrow">Biblioteca Bianco</p>
       <h2>Otros libros del Dr. Bianco</h2>
-      <div class="cards">
+      <div class="book-shelf">
         {
-          otherBooks.map((b) => (
-            <article class="card">
-              <h3>{b.title}</h3>
-              <p>{b.text}</p>
-              <a href={b.url} target="_blank" rel="noopener">{b.cta} →</a>
-            </article>
+          otherBooks.map((b, i) => (
+            <a class={`book-tile tone-${i}`} href={b.url} target="_blank" rel="noopener">
+              <span class="book-spine" aria-hidden="true"></span>
+              <span class="book-tile-body">
+                <span class="book-kicker">Escuela Bianco</span>
+                <span class="book-tile-title">{b.title}</span>
+                <span class="book-tile-text">{b.text}</span>
+                <span class="book-tile-cta">{b.cta} <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
           ))
         }
       </div>

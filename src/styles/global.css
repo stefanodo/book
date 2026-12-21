@@ -645,3 +645,77 @@ a:hover { color: var(--accent-dark); }
   .reveal { opacity: 1; transform: none; transition: none; }
   .card, .book-cover-img { transition: none; }
 }
+
+/* Biblioteca Bianco: estantería premium */
+.book-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+.book-tile {
+  position: relative;
+  display: flex;
+  min-height: 19rem;
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 24px 48px -20px rgba(7, 28, 56, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.book-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 34px 60px -20px rgba(7, 28, 56, 0.55);
+  color: #fff;
+}
+.book-tile.tone-0 { background: linear-gradient(155deg, #0b4ea2, #071c38 72%); }
+.book-tile.tone-1 { background: linear-gradient(155deg, #7b1e2b, #3d0f16 72%); }
+.book-tile.tone-2 { background: linear-gradient(155deg, #14532d, #0a2e1a 72%); }
+.book-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(22rem 12rem at 110% -10%, rgba(255,255,255,0.22), transparent 60%),
+    linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.28));
+  pointer-events: none;
+}
+.book-spine {
+  flex: 0 0 14px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(255,255,255,0.14), rgba(0,0,0,0.18));
+}
+.book-tile-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.5rem 1.5rem;
+}
+.book-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+}
+.book-tile-title {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  line-height: 1.15;
+  margin-top: 0.9rem;
+}
+.book-tile-text {
+  margin-top: 0.8rem;
+  color: rgba(255,255,255,0.82);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.book-tile-cta {
+  margin-top: auto;
+  padding-top: 1.4rem;
+  font-weight: 700;
+  color: #ffd814;
+}
+.book-tile-cta span { display: inline-block; transition: transform 0.25s ease; }
+.book-tile:hover .book-tile-cta span { transform: translateX(4px); }
+@media (max-width: 860px) { .book-shelf { grid-template-columns: 1fr; } .book-tile { min-height: 15rem; } }
