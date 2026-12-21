@@ -822,3 +822,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   }
   .hero-grid, .institution-grid, .author-grid { align-items: start; }
 }
+
+.brand-subtitle {
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+@media (max-width: 760px) { .brand-subtitle { font-size: 0.8rem; } }
