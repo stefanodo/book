@@ -12,6 +12,7 @@ const socials = contact.socials.filter((s) => s.url);
     </div>
     <nav class="footer-socials" aria-label="Redes sociales">
       {socials.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.name}</a>)}
+      <a href="/privacidad/">Política de privacidad</a>
       <a href="/rss.xml">RSS</a>
     </nav>
   </div>

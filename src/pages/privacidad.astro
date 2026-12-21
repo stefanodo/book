@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, privacy } from '../config';
+---
+
+<BaseLayout
+  title={`Política de privacidad — ${site.bookTitle}`}
+  description="Política de privacidad de la lista de correo de la Escuela Bianco: responsable, finalidad, consentimiento, derechos y baja."
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+>
+  <section class="section">
+    <div class="wrap prose" style="max-width: 44rem;">
+      <p class="eyebrow">Privacidad</p>
+      <h1>Política de privacidad</h1>
+      <p>
+        Esta página explica qué ocurre con tu dirección de correo
+        electrónico si te suscribes a la lista de correo «Escuela
+        Bianco» desde esta web.
+      </p>
+
+      <h2>Responsable del tratamiento</h2>
+      <p>{privacy.controller}</p>
+
+      <h2>Qué dato tratamos y para qué</h2>
+      <p>
+        Solo tratamos tu dirección de correo electrónico, con la
+        finalidad de {privacy.purpose}. No pedimos ningún otro dato
+        en el formulario y no usamos tu email para ninguna otra
+        finalidad.
+      </p>
+
+      <h2>Base jurídica: tu consentimiento</h2>
+      <p>
+        El tratamiento se basa en tu consentimiento (artículo 6.1.a
+        del Reglamento General de Protección de Datos, RGPD). La
+        suscripción usa doble opt-in: tras enviar el formulario
+        recibirás un correo de confirmación y solo quedarás suscrito
+        si confirmas desde ese correo. Puedes retirar tu
+        consentimiento en cualquier momento, sin que ello afecte a
+        la licitud del tratamiento anterior.
+      </p>
+
+      <h2>Encargado del tratamiento: Buttondown</h2>
+      <p>
+        El envío de los correos se realiza a través de {privacy.processorName},
+        proveedor de listas de correo que actúa como encargado del
+        tratamiento y procesa tu email únicamente para gestionar la
+        suscripción y enviar los correos. Puedes consultar su
+        política de privacidad en{' '}
+        <a href={privacy.processorPrivacyUrl} target="_blank" rel="noopener">
+          buttondown.com/legal/privacy
+        </a>.
+      </p>
+
+      <h2>Cuánto tiempo conservamos tu email</h2>
+      <p>
+        Conservamos tu dirección de correo mientras permanezcas
+        suscrito. Si te das de baja, dejaremos de enviarte correos
+        y tu email se eliminará de la lista de envío.
+      </p>
+
+      <h2>Baja de un clic</h2>
+      <p>
+        Cada correo que recibas incluye un enlace de baja de un
+        clic. Puedes darte de baja cuando quieras, sin dar
+        explicaciones.
+      </p>
+
+      <h2>Tus derechos</h2>
+      <p>
+        Puedes ejercer tus derechos de acceso, rectificación,
+        supresión, oposición, limitación del tratamiento y
+        portabilidad de tus datos, así como retirar tu
+        consentimiento, escribiendo al responsable indicado arriba:
+        {privacy.controller}
+      </p>
+      <p>
+        Si consideras que el tratamiento de tus datos no se ajusta a
+        la normativa, también puedes presentar una reclamación ante
+        la autoridad de control competente: {privacy.authority}.
+      </p>
+
+      <h2>Cookies y almacenamiento local</h2>
+      <p>
+        Esta web no utiliza cookies ni herramientas de analítica.
+        Solo guarda en tu navegador, mediante almacenamiento local,
+        tu preferencia de tema claro u oscuro, para recordarla en
+        tu próxima visita. Ese dato no sale de tu dispositivo.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

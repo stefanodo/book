@@ -23,6 +23,7 @@ export async function GET(context: APIContext) {
       priority: '0.7',
     })),
     { loc: `${base}/resumen-gratis/`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${base}/privacidad/`, changefreq: 'yearly', priority: '0.3' },
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

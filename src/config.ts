@@ -162,8 +162,8 @@ export const newsletter = {
   heading: 'Lee gratis la idea central del libro',
   text: 'Déjanos tu email y te enviamos el resumen de la Teoría de la Variante Fisiológica: la definición, el experimento de 1973 y la Ley de Bianco. Además, novedades de la Escuela Bianco. Sin spam.',
   buttonText: 'Enviarme el resumen gratis',
-  privacyNote:
-    'Al suscribirte aceptas recibir correos sobre la obra del autor. Puedes darte de baja cuando quieras.',
+  /* Texto de privacidad junto al formulario: ver `privacy` al final
+     de este archivo y NewsletterForm.astro (enlace a /privacidad/). */
   formAction: 'https://buttondown.com/api/emails/embed-subscribe/factorbianco',
   emailFieldName: 'email',
 };
@@ -218,3 +218,16 @@ export const otherBooks = [
     secondaryCta: '',
   },
 ];
+
+/**
+ * Privacidad / RGPD. Responsable: datos públicos del CIPPSV
+ * (cippsv.com.ve/sedes-y-nucleos), indicados por Stefano el 21 dic 2026.
+ */
+export const privacy = {
+  controller: 'Centro de Investigaciones Psiquiátricas, Psicológicas y Sexológicas de Venezuela (CIPPSV) — Escuela Bianco, Torre Bianco, Avenida Paramaconi, Urbanización San Bernardino, Caracas 1010, Venezuela · info@cippsv.com.ve · +58 212 551-3055',
+  authority: 'la autoridad de protección de datos de tu país de residencia (en España, la Agencia Española de Protección de Datos, AEPD)',
+  purpose: 'enviarte el resumen gratuito de la idea central de «Teoría de la Variante Fisiológica» y, después, novedades de la Escuela Bianco sobre la obra del autor',
+  shortPurpose: 'enviarte el resumen gratuito y novedades de la Escuela Bianco',
+  processorName: 'Buttondown',
+  processorPrivacyUrl: 'https://buttondown.com/legal/privacy',
+};

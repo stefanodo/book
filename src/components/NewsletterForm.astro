@@ -1,13 +1,11 @@
 ---
-import { newsletter } from '../config';
+import { newsletter, privacy } from '../config';
 
 /*
-  Captura de email en pausa hasta que el cliente apruebe el proveedor
-  (Buttondown u otro). Mientras `newsletter.formAction` esté vacío NO se
-  pide ningún email: la sección ofrece directamente el resumen gratuito
-  ya publicado. Al conectar el proveedor, rellenar `formAction` en
-  src/config.ts reactiva el formulario (antes: política de privacidad
-  con responsable real y doble opt-in).
+  Formulario conectado a Buttondown (doble opt-in). Junto al
+  formulario se muestra la información básica de privacidad con
+  enlace a /privacidad/; el responsable real sigue pendiente de
+  completar en `privacy` (src/config.ts) antes de publicar.
 */
 const action = newsletter.formAction || undefined;
 ---
@@ -43,7 +41,13 @@ const action = newsletter.formAction || undefined;
               {newsletter.buttonText}
             </button>
           </form>
-          <p class="privacy-note">{newsletter.privacyNote}</p>
+          <p class="privacy-note">
+            Responsable: {privacy.controller}. Finalidad: {privacy.shortPurpose}.
+            Al suscribirte prestas tu consentimiento (con confirmación por
+            correo, doble opt-in) y puedes darte de baja de un clic en cada
+            correo. Más información en nuestra{' '}
+            <a href="/privacidad/">Política de privacidad</a>.
+          </p>
         </>
       ) : (
         <>
