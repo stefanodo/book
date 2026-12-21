@@ -12,7 +12,7 @@ interface Props {
 }
 
 const {
-  title = `${site.fullTitle} — ${site.author}`,
+  title = site.seoTitle,
   description = site.description,
   ogImage = 'https://cippsv.com.ve/wp-content/uploads/2026/10/dr-bianco-3.jpg',
 } = Astro.props;
