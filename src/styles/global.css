@@ -830,3 +830,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--ink-soft);
 }
 @media (max-width: 760px) { .brand-subtitle { font-size: 0.8rem; } }
+
+.hero-variante { color: #b8860b; }
+:root[data-theme='dark'] .hero-variante { color: #d4a017; }
