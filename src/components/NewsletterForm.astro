@@ -2,37 +2,76 @@
 import { newsletter } from '../config';
 
 /*
-  Formulario de captura de email sin backend.
-  Para conectarlo a Mailchimp/Buttondown/etc., pega la URL de acción
-  en `newsletter.formAction` dentro de src/config.ts (ver README).
+  Captura de email en pausa hasta que el cliente apruebe el proveedor
+  (Buttondown u otro). Mientras `newsletter.formAction` esté vacío NO se
+  pide ningún email: la sección ofrece directamente el resumen gratuito
+  ya publicado. Al conectar el proveedor, rellenar `formAction` en
+  src/config.ts reactiva el formulario (antes: política de privacidad
+  con responsable real y doble opt-in).
 */
 const action = newsletter.formAction || undefined;
 ---
 
 <section class="section newsletter" id="newsletter">
   <div class="wrap prose" style="margin-inline: auto; text-align: center;">
-    <p class="eyebrow">Lista de correo</p>
-    <h2>{newsletter.heading}</h2>
-    <p>{newsletter.text}</p>
-    <form
-      class="newsletter-form"
-      action={action}
-      method="post"
-      target="_blank"
-      novalidate={false}
-    >
-      <label class="visually-hidden" for="newsletter-email">Tu email</label>
-      <input
-        id="newsletter-email"
-        type="email"
-        name={newsletter.emailFieldName}
-        placeholder="tu@email.com"
-        required
-        autocomplete="email"
-      />
-      <input type="hidden" name="embed" value="1" />
-      <button class="btn" type="submit">{newsletter.buttonText}</button>
-    </form>
-    <p class="privacy-note">{newsletter.privacyNote}</p>
+    {
+      action ? (
+        <>
+          <p class="eyebrow">Lista de correo</p>
+          <h2>{newsletter.heading}</h2>
+          <p>{newsletter.text}</p>
+          <form
+            class="newsletter-form"
+            action={action}
+            method="post"
+            target="_blank"
+            novalidate={false}
+          >
+            <label class="visually-hidden" for="newsletter-email">
+              Tu email
+            </label>
+            <input
+              id="newsletter-email"
+              type="email"
+              name={newsletter.emailFieldName}
+              placeholder="tu@email.com"
+              required
+              autocomplete="email"
+            />
+            <input type="hidden" name="embed" value="1" />
+            <button class="btn" type="submit">
+              {newsletter.buttonText}
+            </button>
+          </form>
+          <p class="privacy-note">{newsletter.privacyNote}</p>
+        </>
+      ) : (
+        <>
+          <p class="eyebrow">Resumen gratuito</p>
+          <h2>{newsletter.heading}</h2>
+          <p>
+            Lee el resumen de la Teoría de la Variante Fisiológica: la
+            definición, el experimento de 1973 y la Ley de Bianco. Sin
+            registro y sin dejar tu email.
+          </p>
+          <p style="margin-top: 1.8rem;">
+            <a class="btn" href="/resumen-gratis/">
+              Leer el resumen gratuito
+            </a>
+          </p>
+          <p class="privacy-note">
+            Novedades de la Escuela Bianco en el Instagram oficial,{' '}
+            <a
+              href="https://www.instagram.com/factorbianco/"
+              target="_blank"
+              rel="noopener"
+            >
+              @factorbianco
+            </a>
+            .
+          </p>
+        </>
+      )
+    }
   </div>
 </section>

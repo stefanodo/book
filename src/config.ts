@@ -154,7 +154,7 @@ export const faqs = [
   },
   {
     q: '¿Cómo sigo las novedades del autor?',
-    a: 'En su Instagram oficial, @factorbianco, y en los canales del CIPPSV. Suscríbete a la lista de esta página y te avisaremos de presentaciones y nuevas obras.',
+    a: 'En su Instagram oficial, @factorbianco, y en los canales del CIPPSV. En esta misma página tienes el resumen gratuito de la idea central del libro.',
   },
 ];
 
@@ -164,7 +164,7 @@ export const newsletter = {
   buttonText: 'Enviarme el resumen gratis',
   privacyNote:
     'Al suscribirte aceptas recibir correos sobre la obra del autor. Puedes darte de baja cuando quieras.',
-  formAction: '',
+  formAction: 'https://buttondown.com/api/emails/embed-subscribe/factorbianco',
   emailFieldName: 'email',
 };
 
