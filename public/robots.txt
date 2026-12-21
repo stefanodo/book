@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Cuando tengas el dominio definitivo, actualiza esta línea:
-Sitemap: https://tu-dominio.com/sitemap-index.xml
+Sitemap: https://book-one-snowy.vercel.app/sitemap-index.xml
