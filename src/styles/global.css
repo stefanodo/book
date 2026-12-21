@@ -795,3 +795,30 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .institution-grid { align-items: start; }
   .author-grid { align-items: start; }
 }
+
+/* Horizontal (móvil apaisado y desktop): menú en una línea, toggle a la derecha */
+@media (orientation: landscape) and (min-width: 640px) {
+  .site-header .wrap {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+  }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .site-nav {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 1.3rem;
+    margin-left: auto;
+    padding-top: 0.2rem;
+    white-space: nowrap;
+  }
+  .site-nav a { line-height: 1.25; }
+  .theme-toggle {
+    flex: 0 0 auto;
+    margin: -0.35rem 0 0 0.2rem;
+  }
+  .hero-grid, .institution-grid, .author-grid { align-items: start; }
+}
