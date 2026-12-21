@@ -543,6 +543,7 @@ a:hover { color: var(--accent-dark); }
 }
 .institution img {
   width: 100%;
+  height: auto;
   border-radius: 16px;
   border: 1px solid var(--line);
   box-shadow: 0 22px 48px rgba(7, 28, 56, 0.22);
@@ -863,3 +864,5 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .book-facts { grid-template-columns: 1fr; gap: 0.15rem; }
   .book-facts dd { margin-bottom: 0.6rem; }
 }
+
+img { max-width: 100%; height: auto; }
