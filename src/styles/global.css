@@ -778,3 +778,20 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .brand-title { font-size: 0.8rem; }
   .brand { max-width: 62vw; }
 }
+
+/* Desktop apaisado: todo alineado arriba, menú y dark mode a la derecha */
+@media (min-width: 861px) {
+  .site-header .wrap { align-items: flex-start; flex-wrap: nowrap; }
+  .brand { flex: 1 1 auto; }
+  .site-nav {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    margin-left: auto;
+    padding-top: 0.15rem;
+  }
+  .theme-toggle { flex: 0 0 auto; margin-left: 0.4rem; }
+  .hero-grid { align-items: start; }
+  .institution-grid { align-items: start; }
+  .author-grid { align-items: start; }
+}
