@@ -1,5 +1,49 @@
+# robots.txt — Teoría de la Variante Fisiológica (Dr. Fernando Bianco)
+# Sitio abierto a buscadores e IA: indexación y citación permitidas.
+
 User-agent: *
 Allow: /
 
-# Cuando tengas el dominio definitivo, actualiza esta línea:
-Sitemap: https://book-one-snowy.vercel.app/sitemap-index.xml
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://book-one-snowy.vercel.app/sitemap.xml

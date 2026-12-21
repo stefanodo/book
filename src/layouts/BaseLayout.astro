@@ -1,5 +1,5 @@
 ---
-import { site, analytics } from '../config';
+import { site, analytics, seoVerification } from '../config';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
@@ -9,12 +9,18 @@ interface Props {
   description?: string;
   /** Ruta de la imagen para compartir en redes (opcional, en /public) */
   ogImage?: string;
+  /** Tipo Open Graph: 'website' (defecto), 'book' en portada, 'article' en blog */
+  ogType?: string;
+  /** Directiva robots; por defecto indexable sin límites de snippet/imagen */
+  robots?: string;
 }
 
 const {
   title = site.seoTitle,
   description = site.description,
   ogImage = '/og-image.jpg',
+  ogType = 'website',
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -26,7 +32,8 @@ const ogImageUrl = new URL(ogImage, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#faf7f2" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7f2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171410" />
     <script is:inline>
       // Tema: guardado > preferencia del sistema. Antes de pintar, sin parpadeo.
       (function () {
@@ -40,8 +47,28 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    <meta name="keywords" content={site.keywords} />
+    <meta name="robots" content={robots} />
+    <meta name="googlebot" content={robots} />
+    <meta name="bingbot" content={robots} />
+    {/* Verificación Search Console / Bing: rellena seoVerification en
+        src/config.ts con el content de cada meta cuando Stefano verifique
+        la propiedad; vacío = no se emite ninguna etiqueta. */}
+    {seoVerification.google && (
+      <meta name="google-site-verification" content={seoVerification.google} />
+    )}
+    {seoVerification.bing && (
+      <meta name="msvalidate.01" content={seoVerification.bing} />
+    )}
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://a.co" />
+    <link rel="dns-prefetch" href="https://a.co" />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -50,18 +77,32 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.bookTitle} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={`Portada de «${site.bookTitle}», V Edición, del ${site.author}`}
+    />
     <meta property="og:locale" content="es_ES" />
+    {ogType === 'book' && <meta property="book:author" content={site.author} />}
+    {ogType === 'book' && <meta property="book:release_date" content="2025-08" />}
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta
+      name="twitter:image:alt"
+      content={`Portada de «${site.bookTitle}», V Edición, del ${site.author}`}
+    />
 
     <!-- Analítica: desactivada por defecto. Rellena `analytics` en
          src/config.ts para activarla (ver README). -->

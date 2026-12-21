@@ -190,3 +190,83 @@ Cuando compres el dominio (con el nombre del autor o del libro):
 - HTML estático: carga muy rápida, que es lo que Google premia.
 - Datos estructurados schema.org tipo `Book` (con autor, nota y oferta)
   en la página principal, generados desde `src/config.ts`.
+
+---
+
+## SEO e indexación (buscadores e IA) — estado y pasos de Stefano
+
+URL canónica actual: **https://book-one-snowy.vercel.app** (sin dominio
+propio todavía; no comprar dominio ni activar correo/Buttondown hasta que
+el cliente responda).
+
+Ya activo en el sitio:
+
+- `robots.txt` abierto a Google, Bing y crawlers de IA (GPTBot,
+  OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot,
+  Perplexity-User, Google-Extended, Applebot-Extended,
+  Meta-ExternalAgent, CCBot, Bingbot), con línea `Sitemap:`.
+- `sitemap.xml` en https://book-one-snowy.vercel.app/sitemap.xml
+  (generado en `src/pages/sitemap.xml.ts`; se actualiza en cada build).
+- `llms.txt` citable en https://book-one-snowy.vercel.app/llms.txt
+- Meta robots `index, follow, max-image-preview:large, max-snippet:-1`,
+  canonical, Open Graph/Twitter completos y schema.org `@graph`
+  (Book + Person + WebPage + WebSite + FAQPage) solo con datos
+  verificados (sin precio/páginas/ISBN inventados).
+- **IndexNow activo**: la clave pública está publicada en la raíz del
+  sitio (`public/<clave>.txt`) y las URLs se enviaron a
+  `api.indexnow.org`. Para reenviar tras cambios importantes:
+
+  ```bash
+  KEY=$(ls public/*.txt | grep -E '/[0-9a-f]{32}\.txt' | sed 's#.*/##;s#\.txt##')
+  curl -X POST https://api.indexnow.org/indexnow \
+    -H 'Content-Type: application/json; charset=utf-8' \
+    -d "{\"host\":\"book-one-snowy.vercel.app\",\"key\":\"$KEY\",\"keyLocation\":\"https://book-one-snowy.vercel.app/$KEY.txt\",\"urlList\":[\"https://book-one-snowy.vercel.app/\",\"https://book-one-snowy.vercel.app/blog/\",\"https://book-one-snowy.vercel.app/resumen-gratis/\",\"https://book-one-snowy.vercel.app/sitemap.xml\"]}"
+  ```
+
+  Respuesta esperada: `200` (aceptado) o `202` (aceptado, clave en
+  validación).
+
+### Pasos que debe hacer Stefano con su cuenta (5 minutos)
+
+**Google Search Console** (https://search.google.com/search-console):
+
+1. Inicia sesión con tu cuenta de Google → **Añadir propiedad**.
+2. Elige **Prefijo de URL** (no «Dominio», porque aún no hay dominio
+   propio) y escribe exactamente `https://book-one-snowy.vercel.app`.
+3. Verificación: elige **Etiqueta HTML**. Google mostrará una meta
+   `<meta name="google-site-verification" content="XXXX">`. Copia solo
+   el valor `XXXX` y pégalo en `seoVerification.google` dentro de
+   `src/config.ts` (o pásaselo a Freddie para que lo publique); tras el
+   despliegue, pulsa **Verificar**.
+4. Ya dentro: **Sitemaps** (menú izquierdo) → escribe `sitemap.xml` →
+   **Enviar**. Debe quedar «Correcto».
+5. Opcional pero recomendado: **Inspección de URL** → pega
+   `https://book-one-snowy.vercel.app/` → **Solicitar indexación**.
+
+**Bing Webmaster Tools** (https://www.bing.com/webmasters):
+
+1. Inicia sesión (puede ser con la misma cuenta de Google).
+2. Lo más rápido: **Importar desde Google Search Console** y elige la
+   propiedad `https://book-one-snowy.vercel.app` ya verificada; Bing
+   importa verificación y sitemap.
+3. Si prefieres verificar a mano: **Añadir sitio** →
+   `https://book-one-snowy.vercel.app` → método **Meta tag**: copia el
+   valor `content` de `<meta name="msvalidate.01" content="XXXX">` en
+   `seoVerification.bing` (`src/config.ts`), publica y pulsa **Verify**.
+4. **Sitemaps** → enviar `https://book-one-snowy.vercel.app/sitemap.xml`
+   (si importaste desde GSC puede venir ya enviado; compruébalo).
+5. IndexNow ya está activo: en Bing Webmaster Tools verás la clave en
+   **IndexNow** sin hacer nada más.
+
+Cuando exista dominio propio, hay que repetir la verificación con la
+nueva URL y actualizar `site` en `astro.config.mjs`, `site.url` en
+`src/config.ts`, `public/robots.txt` y `public/llms.txt`.
+
+### Reseñas de Amazon: no verificadas (21 dic 2026)
+
+Se intentó verificar reseñas/valoraciones reales en Amazon
+(https://a.co/d/0hDBpo1i): Amazon bloqueó la lectura directa y la
+búsqueda web no devolvió ninguna reseña verificable de este libro.
+Por tanto **no** se añadió ningún `aggregateRating` ni reseña de Amazon
+al schema ni a la página. Pendiente: comprobación manual de la ficha
+por Stefano/el cliente; solo entonces importar nota y reseñas reales.

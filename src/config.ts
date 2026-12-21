@@ -18,8 +18,23 @@ export const site = {
   tagline:
     'La obra fundamental de la Escuela Bianco, en su quinta edición.',
   description:
-    'Teoría de la Variante Fisiológica aplicada al sexo y a la función sexual, V Edición, del Dr. Fernando José Bianco Colmenares. Premio al Libro del Año. En Amazon.',
+    'Compra en Amazon «Teoría de la Variante Fisiológica» (V Edición, 2025) del Dr. Fernando José Bianco Colmenares, Premio Rubén Hernández al Libro del Año 2026.',
   lang: 'es',
+  /** URL canónica actual (Vercel). Cambiar solo cuando exista dominio propio. */
+  url: 'https://book-one-snowy.vercel.app',
+  keywords:
+    'Teoría de la Variante Fisiológica, Fernando Bianco, sexología, función sexual, Escuela Bianco, CIPPSV, Premio Rubén Hernández, libro de sexología',
+};
+
+/**
+ * Verificación de buscadores (hueco preparado, sin cuentas creadas):
+ * cuando Stefano verifique la propiedad en Google Search Console /
+ * Bing Webmaster Tools con el método «etiqueta HTML», pega aquí solo el
+ * valor de `content` de cada meta y vuelve a publicar. Vacío = no se emite.
+ */
+export const seoVerification = {
+  google: '', // <meta name="google-site-verification" content="...">
+  bing: '', //   <meta name="msvalidate.01" content="...">
 };
 
 export const book = {
@@ -44,7 +59,7 @@ export const authorBio = {
   /** Foto profesional del autor: guarda el archivo en public/autor.svg
       y pon aquí '/autor.svg'. Vacío = monograma elegante. */
   photo: '/autor.svg',
-  photoAlt: 'Dr. Fernando José Bianco Colmenares',
+  photoAlt: 'Retrato del Dr. Fernando José Bianco Colmenares, fundador del CIPPSV y de la Escuela Bianco',
   paragraphs: [
     'El Dr. Fernando José Bianco Colmenares es médico cirujano por la Universidad Central de Venezuela (1967), especialista en Psiquiatría por Temple University, Filadelfia (1972), doctor en Medicina y especialista en Sexología Médica. En 1975 fundó en Caracas el Centro de Investigaciones Psiquiátricas, Psicológicas y Sexológicas de Venezuela (CIPPSV), institución pionera en el estudio científico de la sexología.',
     'Fue presidente de la Asociación Mundial de Sexología (1985–1989) y de la Federación Latinoamericana de Sociedades de Sexología y Educación Sexual, y es autor, entre otras obras, del «Manual Diagnóstico en Sexología» y de «Avances en sexología médica». Su trabajo ha formado a generaciones de especialistas y defiende una idea sencilla y poderosa: comprender antes que juzgar.',
@@ -106,6 +121,14 @@ export const audience = {
 
 export const faqs = [
   {
+    q: '¿Qué es la Teoría de la Variante Fisiológica?',
+    a: 'Es la teoría del Dr. Fernando José Bianco Colmenares que explica el sexo y la función sexual desde la condición de variabilidad del organismo: toda persona posee la condición de responder ante la estimulación sexual, y esa respuesta se modula entre lo fisiológico y lo sociocultural. Su ley más citada es: «A mayor discriminación, menor variabilidad fisiológica del sexo y su función».',
+  },
+  {
+    q: '¿Quién es el autor del libro?',
+    a: 'El Dr. Fernando José Bianco Colmenares, médico cirujano por la Universidad Central de Venezuela (1967), especialista en Psiquiatría por Temple University, Filadelfia (1972), doctor en Medicina y especialista en Sexología Médica. En 1975 fundó en Caracas el CIPPSV y fue presidente de la Asociación Mundial de Sexología (1985–1989).',
+  },
+  {
     q: '¿Qué edición es esta?',
     a: 'La quinta edición, publicada en Caracas en agosto de 2025 por la Escuela Bianco / CIPPSV, con la teoría actualizada.',
   },
@@ -120,6 +143,14 @@ export const faqs = [
   {
     q: '¿Qué otros libros tiene el autor?',
     a: 'Entre otros, el «Manual Diagnóstico en Sexología» (cuya cuarta edición, MDS IV, apareció en 2026) y «Avances en sexología médica» (Editorial Síntesis, 2015).',
+  },
+  {
+    q: '¿Qué premio recibió el libro?',
+    a: 'El Premio Rubén Hernández al Libro del Año 2026, otorgado en el Congreso Latinoamericano de Sexología y Educación Sexual, celebrado en Ciudad de México.',
+  },
+  {
+    q: '¿Dónde encuentro el Manual Diagnóstico en Sexología (MDS IV)?',
+    a: 'La cuarta edición, «Manual Diagnóstico en Sexología IV Edición: MDS IV», tiene su propia página en https://mdsiv.vercel.app y también está disponible en Amazon.',
   },
   {
     q: '¿Cómo sigo las novedades del autor?',
@@ -167,7 +198,7 @@ export const otherBooks = [
     text: 'Cuarta edición del manual de referencia para el diagnóstico en sexología médica, presentado por la Escuela Bianco.',
     url: 'https://mdsiv.vercel.app',
     cta: 'Ver su página',
-    secondaryUrl: 'https://a.co/d/06YHDICj',
+    secondaryUrl: 'https://amzn.eu/d/06lUBKZU',
     secondaryCta: 'Ver en Amazon',
   },
   {

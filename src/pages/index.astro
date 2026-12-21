@@ -5,40 +5,109 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import StickyBuyBar from '../components/StickyBuyBar.astro';
 import { site, book, authorBio, reviews, excerpt, audience, faqs, learnings, otherBooks } from '../config';
 
-// Datos estructurados schema.org (Book + autor) para SEO
+// Datos estructurados schema.org (@graph: Book + Person + WebPage +
+// WebSite + FAQPage) para buscadores e IA. Solo datos verificados:
+// sin precio, páginas ni ISBN inventados.
+const pageUrl = new URL('/', Astro.site).href;
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Book',
-  name: site.fullTitle,
-  alternateName: site.bookTitle,
-  author: { '@type': 'Person', name: site.author },
-  description: site.description,
-  inLanguage: 'es',
-  bookFormat: 'https://schema.org/Paperback',
-  publisher: { '@type': 'Organization', name: book.publisher },
-  ...(book.isbn ? { isbn: book.isbn } : {}),
-  award: 'Premio Rubén Hernández al Libro del Año 2026',
-  offers: { '@type': 'Offer', url: book.amazonUrl, availability: 'https://schema.org/InStock' },
-  offers: {
-    '@type': 'Offer',
-    url: book.amazonUrl,
-    availability: 'https://schema.org/InStock',
-  },
-};
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
+  '@graph': [
+    {
+      '@type': 'Book',
+      '@id': `${pageUrl}#book`,
+      name: site.fullTitle,
+      alternateName: site.bookTitle,
+      url: pageUrl,
+      image: new URL('/og-image.jpg', Astro.site).href,
+      description: site.description,
+      inLanguage: 'es',
+      bookEdition: 'V Edición',
+      datePublished: '2025-08',
+      author: { '@id': `${pageUrl}#author` },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Escuela Bianco · CIPPSV',
+        url: 'https://cippsv.com.ve/',
+      },
+      award:
+        'Premio Rubén Hernández al Libro del Año 2026 (Congreso Latinoamericano de Sexología y Educación Sexual, Ciudad de México)',
+      about: ['Sexología', 'Función sexual', 'Variante fisiológica'],
+      offers: {
+        '@type': 'Offer',
+        url: book.amazonUrl,
+        availability: 'https://schema.org/InStock',
+        seller: { '@type': 'Organization', name: 'Amazon' },
+      },
+      isPartOf: {
+        '@type': 'CreativeWorkSeries',
+        name: 'Biblioteca Bianco',
+      },
+      mentions: {
+        '@type': 'Book',
+        name: 'Manual Diagnóstico en Sexología IV Edición: MDS IV',
+        author: { '@id': `${pageUrl}#author` },
+        url: 'https://mdsiv.vercel.app',
+        offers: {
+          '@type': 'Offer',
+          url: 'https://amzn.eu/d/06lUBKZU',
+          availability: 'https://schema.org/InStock',
+        },
+      },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${pageUrl}#author`,
+      name: site.author,
+      jobTitle: 'Médico cirujano, psiquiatra y sexólogo médico',
+      description:
+        'Fundador del CIPPSV (1975) y de la Escuela Bianco; presidente de la Asociación Mundial de Sexología (1985–1989).',
+      image: new URL(authorBio.photo, Astro.site).href,
+      sameAs: ['https://www.instagram.com/factorbianco/', 'https://cippsv.com.ve/'],
+      affiliation: {
+        '@type': 'Organization',
+        name: 'CIPPSV — Escuela Bianco',
+        url: 'https://cippsv.com.ve/',
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: site.seoTitle,
+      description: site.description,
+      inLanguage: 'es',
+      isPartOf: { '@id': `${pageUrl}#website` },
+      mainEntity: { '@id': `${pageUrl}#book` },
+      about: { '@id': `${pageUrl}#book` },
+      relatedLink: [
+        'https://mdsiv.vercel.app',
+        'https://cippsv.com.ve/',
+        'https://www.instagram.com/factorbianco/',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${pageUrl}#website`,
+      url: pageUrl,
+      name: site.bookTitle,
+      inLanguage: 'es',
+      publisher: { '@id': `${pageUrl}#author` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
 };
 ---
 
-<BaseLayout>
+<BaseLayout ogType="book">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- Hero orientado a venta -->
   <section class="hero">
@@ -90,6 +159,33 @@ const faqSchema = {
       <p class="eyebrow">Sinopsis</p>
       <h2>De qué trata</h2>
       {book.synopsis.map((paragraph) => <p>{paragraph}</p>)}
+      <dl class="book-facts" aria-label="Ficha del libro">
+        <dt>Título completo</dt>
+        <dd>{site.fullTitle}</dd>
+        <dt>Autor</dt>
+        <dd>{site.author}</dd>
+        <dt>Edición</dt>
+        <dd>V Edición · Caracas, agosto de 2025 · Escuela Bianco / CIPPSV</dd>
+        <dt>Premio</dt>
+        <dd>
+          Premio Rubén Hernández al Libro del Año 2026 (Congreso
+          Latinoamericano de Sexología y Educación Sexual, Ciudad de México)
+        </dd>
+        <dt>Idioma</dt>
+        <dd>Español</dd>
+        <dt>Dónde comprarlo</dt>
+        <dd>
+          <a href={book.amazonUrl} target="_blank" rel="noopener">Amazon</a>
+        </dd>
+        <dt>Obra relacionada</dt>
+        <dd>
+          <a href="https://mdsiv.vercel.app" target="_blank" rel="noopener">
+            Manual Diagnóstico en Sexología IV Edición: MDS IV</a>
+          {' · '}
+          <a href="https://cippsv.com.ve/" target="_blank" rel="noopener">
+            CIPPSV</a>
+        </dd>
+      </dl>
       <p style="margin-top: 1.6rem;">
         <a class="btn btn-amazon" href={book.amazonUrl} target="_blank" rel="noopener">
           {book.buyButtonText}
@@ -174,7 +270,7 @@ const faqSchema = {
       <figure class="author-photo">
         {
           authorBio.photo ? (
-            <img src={authorBio.photo} alt={authorBio.photoAlt} loading="lazy" />
+            <img src={authorBio.photo} alt={authorBio.photoAlt} width="640" height="819" loading="lazy" decoding="async" />
           ) : (
             <div class="author-monogram" role="img" aria-label={authorBio.photoAlt}>
               <span>FB</span>
@@ -200,7 +296,10 @@ const faqSchema = {
       <img
         src="/cippsv.svg"
         alt="Equipo docente y directivo del CIPPSV – Escuela Bianco"
+        width="933"
+        height="700"
         loading="lazy"
+        decoding="async"
       />
       <div class="prose">
         <p class="eyebrow">Escuela Bianco · CIPPSV</p>

@@ -29,9 +29,9 @@ const formatDate = (date: Date) =>
           posts.map((post) => (
             <li class="post-card">
               <span class="post-date">{formatDate(post.data.pubDate)}</span>
-              <h3>
+              <h2 class="post-card-title">
                 <a href={`/blog/${post.id}`}>{post.data.title}</a>
-              </h3>
+              </h2>
               <p>{post.data.description}</p>
             </li>
           ))

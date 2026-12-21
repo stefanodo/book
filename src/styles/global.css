@@ -279,9 +279,9 @@ a:hover { color: var(--accent-dark); }
   border-radius: 12px;
   padding: 1.6rem;
 }
-.post-card h3 { margin-bottom: 0.3rem; }
-.post-card h3 a { color: var(--ink); text-decoration: none; }
-.post-card h3 a:hover { color: var(--accent); }
+.post-card .post-card-title { font-size: 1.25rem; margin-bottom: 0.3rem; }
+.post-card .post-card-title a { color: var(--ink); text-decoration: none; }
+.post-card .post-card-title a:hover { color: var(--accent); }
 .post-date { color: var(--muted); font-size: 0.9rem; }
 .post-card p { color: var(--ink-soft); margin: 0.5rem 0 0; }
 
@@ -833,3 +833,33 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .hero-variante { color: #b8860b; }
 :root[data-theme='dark'] .hero-variante { color: #d4a017; }
+
+/* Biblioteca: enlaces de cada tarjeta (principal + secundario) */
+.book-tile-links {
+  margin-top: auto;
+  padding-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.book-tile-links .book-tile-cta { margin-top: 0; padding-top: 0; text-decoration: none; }
+.book-tile-cta-alt { color: rgba(255,255,255,0.85); font-weight: 600; }
+
+/* Ficha citable del libro (SEO/IA): datos verificados en lista de definición */
+.book-facts {
+  margin: 2rem 0 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.55rem 1.4rem;
+  font-size: 0.98rem;
+}
+.book-facts dt { font-weight: 700; color: var(--ink); }
+.book-facts dd { margin: 0; color: var(--ink-soft); }
+@media (max-width: 560px) {
+  .book-facts { grid-template-columns: 1fr; gap: 0.15rem; }
+  .book-facts dd { margin-bottom: 0.6rem; }
+}
