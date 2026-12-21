@@ -165,19 +165,25 @@ export const otherBooks = [
   {
     title: 'Manual Diagnóstico en Sexología · MDS IV',
     text: 'Cuarta edición del manual de referencia para el diagnóstico en sexología médica, presentado por la Escuela Bianco.',
-    url: 'https://a.co/d/06YHDICj',
-    cta: 'Ver en Amazon',
+    url: 'https://mdsiv.vercel.app',
+    cta: 'Ver su página',
+    secondaryUrl: 'https://a.co/d/06YHDICj',
+    secondaryCta: 'Ver en Amazon',
   },
   {
     title: 'Manual de Sexología',
     text: 'La obra práctica de la Escuela Bianco para profesionales y estudiantes de la sexología clínica.',
     url: 'https://a.co/d/0gMyyKIO',
     cta: 'Ver en Amazon',
+    secondaryUrl: '',
+    secondaryCta: '',
   },
   {
     title: 'Avances en sexología médica',
     text: 'Editorial Síntesis, 2015. Una puesta al día de la disciplina de la mano de uno de sus pioneros.',
     url: 'https://www.instagram.com/factorbianco/',
     cta: 'Más en @factorbianco',
+    secondaryUrl: '',
+    secondaryCta: '',
   },
 ];
