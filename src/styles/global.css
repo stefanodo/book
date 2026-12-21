@@ -746,3 +746,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   outline-offset: 2px;
   border-radius: 6px;
 }
+
+.hero-full-title {
+  margin-top: 0.6rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 34rem;
+}

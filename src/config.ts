@@ -10,6 +10,8 @@
 
 export const site = {
   bookTitle: 'Teoría de la Variante Fisiológica',
+  fullTitle:
+    'TEORÍA DE LA VARIANTE FISIOLÓGICA: Teoría de la Variante Fisiológica aplicada al sexo y a la función sexual - V Edición',
   author: 'Dr. Fernando José Bianco Colmenares',
   tagline:
     'Aplicada al sexo y la función sexual. La obra fundamental de la Escuela Bianco, en su quinta edición.',

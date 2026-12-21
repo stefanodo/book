@@ -9,7 +9,7 @@ import { site, book, authorBio, reviews, excerpt, audience, faqs, learnings, oth
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Book',
-  name: site.bookTitle,
+  name: site.fullTitle,
   author: { '@type': 'Person', name: site.author },
   description: site.description,
   inLanguage: 'es',
@@ -46,6 +46,7 @@ const faqSchema = {
         <p class="eyebrow">Ya a la venta</p>
         <p class="author-line">{site.author}</p>
         <h1>{site.bookTitle}</h1>
+        <p class="hero-full-title">{site.fullTitle}</p>
         <p class="tagline">{site.tagline}</p>
         <p class="social-proof">
           <span class="stars" aria-hidden="true">★★★★★</span>
